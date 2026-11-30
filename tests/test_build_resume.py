@@ -13,16 +13,55 @@ from build_reference import (
     baseline_toolchain,
     build_config,
     build_inputs,
+    chromium_sync_revision,
     enable_compiler_cache,
     reference_inputs,
     reset_patch_repositories,
     reuse_completed,
     verify_source,
 )
-from common import ROOT, digest, read_json, sha256, write_json
+from common import ROOT, digest, read_json, run, sha256, write_json
 
 
-class HookRecovery(unittest.TestCase):
+class BuildRecovery(unittest.TestCase):
+    def test_resumed_chromium_sync_resolves_only_the_requested_tag(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            remote = root / "remote"
+            old_commit = self.repo(remote)
+            source = root / "checkout"
+            source.mkdir()
+            chromium = source / "src"
+            self.git(source, "clone", "--no-tags", remote.as_uri(), str(chromium))
+            (remote / "fixture").write_text("new Chromium\n")
+            self.git(remote, "commit", "-am", "new Chromium")
+            commit = self.git(remote, "rev-parse", "HEAD")
+            tag = "160.0.8168.0"
+            self.git(remote, "tag", "-am", "Chromium release", tag)
+            self.git(remote, "tag", "unrelated")
+            key = f"url.{remote.as_uri()}.insteadOf"
+            environment = {
+                "GIT_CONFIG_COUNT": "1",
+                "GIT_CONFIG_KEY_0": key,
+                "GIT_CONFIG_VALUE_0": "https://chromium.googlesource.com/chromium/src.git",
+            }
+
+            def getdep_or_git(*args, **kwargs):
+                if args[0] == "gclient":
+                    return subprocess.CompletedProcess(args, 0, stdout=tag + "\n")
+                return run(*args, **kwargs)
+
+            expected = ["--revision", f"src@{commit}"]
+            with (
+                patch.dict(os.environ, environment),
+                patch("build_reference.run", side_effect=getdep_or_git),
+            ):
+                self.assertEqual(chromium_sync_revision(source), expected)
+                remote.rename(root / "offline")
+                self.assertEqual(chromium_sync_revision(source), expected)
+            self.assertEqual(self.git(chromium, "tag", "--list"), tag)
+            self.assertEqual(self.git(chromium, "rev-parse", "HEAD"), old_commit)
+
     def test_cached_source_rejects_both_staged_and_unstaged_drift(self):
         with tempfile.TemporaryDirectory() as temp:
             repo = Path(temp) / "source"
