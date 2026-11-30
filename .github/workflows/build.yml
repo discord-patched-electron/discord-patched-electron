@@ -30,6 +30,10 @@ env:
   # Identical physical paths are required for reusable Clang modules.
   ELECTRON_BUILD_CACHE: /tmp/dpe-electron-build
   ELECTRON_INCREMENTAL_WORKSPACE: "1"
+  # Fetch Chromium source refs through its official GitHub mirror.
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: url.https://github.com/chromium/chromium.git.insteadOf
+  GIT_CONFIG_VALUE_0: https://chromium.googlesource.com/chromium/src.git
 jobs:
   source:
     if: github.repository == 'discord-patched-electron/discord-patched-electron' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') && github.run_attempt == 1
@@ -208,11 +212,6 @@ jobs:
     runs-on: [self-hosted, Linux, X64, discord-electron-compiler]
     timeout-minutes: 4320
     env:
-      # Same locked Chromium objects through its official mirror on this dispatch.
-      # This avoids stalled Googlesource ref negotiation on the PC.
-      GIT_CONFIG_COUNT: "1"
-      GIT_CONFIG_KEY_0: url.https://github.com/chromium/chromium.git.insteadOf
-      GIT_CONFIG_VALUE_0: https://chromium.googlesource.com/chromium/src.git
       ELECTRON_BUILD_CACHE: /work/build-cache
       ELECTRON_BUILD_JOBS: ${{ inputs.parallel_jobs || 'auto' }}
       ELECTRON_BUILD_TARGET: ${{ inputs.target }}
