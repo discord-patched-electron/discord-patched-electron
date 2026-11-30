@@ -249,6 +249,11 @@ uploads. Routine new Electron versions wait 96 hours; verified security fixes
 and bounded retries follow [discovery policy](upstream-update-review.md#discovery-and-scheduling).
 Healthy or already successful builds of the same identity are not restarted.
 
+Both compiler jobs fetch Chromium from its official GitHub mirror. When
+resuming an existing checkout, the build resolves the Chromium version in
+Electron's DEPS to a commit before sync. If the tag is absent locally, Git
+fetches that single tag. This avoids gclient's general fetch during a resume.
+
 For an authorized new attempt, dispatch rather than rerun an old compiler job:
 
 ```sh
@@ -289,9 +294,7 @@ Blacksmith remains the default for scheduled and manual builds. Dispatch
 `build.yml` with `compiler=local` to run the same source preflight and compiler
 entry point on the registered `discord-electron-compiler` Docker runner. Local
 builds accept `dev` as well as `main`, retain `/work/build-cache` and never reserve
-Blacksmith allowance. Local dispatches fetch the locked Chromium objects through
-its official GitHub mirror; the source revision and patch checks remain mandatory.
-They upload candidate runtime and capacity artifacts but
+Blacksmith allowance. They upload candidate runtime and capacity artifacts but
 `dev` runs do not enter automatic release qualification or publication.
 
 The local runner has no Docker CPU, memory, swap or PID quota. This exposes host

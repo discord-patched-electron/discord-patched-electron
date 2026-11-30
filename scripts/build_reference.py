@@ -248,6 +248,43 @@ def verify_source(electron: Path, report: dict):
         raise ValueError("Cached Electron source contains unrecorded edits")
 
 
+def chromium_sync_revision(source: Path) -> list[str]:
+    chromium = source / "src"
+    if not (chromium / ".git").exists():
+        return []
+    revision = run(
+        "gclient",
+        "getdep",
+        "--deps-file",
+        "src/electron/DEPS",
+        "--revision",
+        "src",
+        cwd=source,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", revision):
+        return []
+    # depot_tools tries a general fetch for tag revisions. Pass the commit
+    # behind the DEPS tag so a resumed checkout can stay local.
+    ref = f"refs/tags/{revision}"
+    resolve = ["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"]
+    result = subprocess.run(resolve, cwd=chromium, capture_output=True, text=True)
+    if result.returncode:
+        run(
+            "git",
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "https://chromium.googlesource.com/chromium/src.git",
+            f"{ref}:{ref}",
+            cwd=chromium,
+        )
+        result = run(*resolve, cwd=chromium, capture_output=True, text=True)
+    return ["--revision", "src@" + result.stdout.strip()]
+
+
 def build(
     output: Path,
     target: str = "reference",
@@ -351,6 +388,7 @@ def build(
             "--nohooks",
             "--no-history",
             f"--jobs={resources['sync_jobs']}",
+            *chromium_sync_revision(source),
             cwd=source,
         )
         write_json(work / "patch-bases.json", patch_repositories(source))
