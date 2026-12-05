@@ -16,6 +16,7 @@ from native_client_2484 import STAGES as CLIENT_2484_STAGES
 from native_client_2510 import STAGES as CLIENT_2510_STAGES
 from native_client_2531 import STAGES as CLIENT_2531_STAGES
 from native_client_2532 import STAGES as CLIENT_2532_STAGES
+from native_client_2532 import STAGES_2541 as CLIENT_2541_STAGES
 from native_elf import write_verified_binary
 
 PATCH = "screenshare-pacing-default-v1"
@@ -25,6 +26,7 @@ REVIEWED = (
     (*CLIENT_2510_STAGES["pacing"][0:2], CLIENT_2510_STAGES["pacing"][2][0][0]),
     (*CLIENT_2531_STAGES["pacing"][0:2], CLIENT_2531_STAGES["pacing"][2][0][0]),
     (*CLIENT_2532_STAGES["pacing"][0:2], CLIENT_2532_STAGES["pacing"][2][0][0]),
+    (*CLIENT_2541_STAGES["pacing"][0:2], CLIENT_2541_STAGES["pacing"][2][0][0]),
     (*CLIENT_2484_STAGES["pacing"][0:2], CLIENT_2484_STAGES["pacing"][2][0][0]),
     (*CLIENT_2483_STAGES["pacing"][0:2], CLIENT_2483_STAGES["pacing"][2][0][0]),
     (*CLIENT_2472_STAGES["pacing"][0:2], CLIENT_2472_STAGES["pacing"][2][0][0]),
@@ -46,6 +48,7 @@ OUTPUT_BASES[CLIENT_2484_STAGES["pulse-reconnect"][1]] = CLIENT_2484_STAGES["pac
 OUTPUT_BASES[CLIENT_2510_STAGES["pulse-reconnect"][1]] = CLIENT_2510_STAGES["pacing"][0]
 OUTPUT_BASES[CLIENT_2531_STAGES["pulse-reconnect"][1]] = CLIENT_2531_STAGES["pacing"][0]
 OUTPUT_BASES[CLIENT_2532_STAGES["pulse-reconnect"][1]] = CLIENT_2532_STAGES["pacing"][0]
+OUTPUT_BASES[CLIENT_2541_STAGES["pulse-reconnect"][1]] = CLIENT_2541_STAGES["pacing"][0]
 
 
 def corrected(data):
@@ -56,6 +59,7 @@ def corrected(data):
         CLIENT_2510_STAGES["pulse-reconnect"][1],
         CLIENT_2531_STAGES["pulse-reconnect"][1],
         CLIENT_2532_STAGES["pulse-reconnect"][1],
+        CLIENT_2541_STAGES["pulse-reconnect"][1],
     ):
         return data
     for before, after, offset in REVIEWED:
