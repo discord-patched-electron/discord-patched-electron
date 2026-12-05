@@ -1,0 +1,12 @@
+diff --git a/patches/node/.patches b/patches/node/.patches
+index e837a75de51..86a1c1f3c29 100644
+--- a/patches/node/.patches
++++ b/patches/node/.patches
+@@ -41,7 +41,5 @@ test_cover_domstorage_reads_from_v8_interrupts.patch
+ src_stop_using_deprecated_arraybufferview_buffer.patch
+ test_accept_gmt_00_00_as_europe_dublin_s_winter_time_zone_name.patch
+ src_adapt_to_regexp_exec_returning_maybelocal_value.patch
+-test_drop_removed_wasm_rab_integration_flag.patch
+-test_skip_rmsync_permission_error_test_when_running_as_root.patch
+ fix_correct_windows_sdk_version_lookup.patch
+ fix_add_llhttp_headers_to_install_script.patch

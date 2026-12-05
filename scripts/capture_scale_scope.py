@@ -10,6 +10,8 @@ from native_client_2472 import HASHES as CLIENT_2472_HASHES
 from native_client_2483 import HASHES as CLIENT_2483_HASHES
 from native_client_2484 import HASHES as CLIENT_2484_HASHES
 from native_client_2510 import HASHES as CLIENT_2510_HASHES
+from native_client_2531 import HASHES as CLIENT_2531_HASHES
+from native_client_2532 import HASHES as CLIENT_2532_HASHES
 from native_elf import inspect_module
 from patch_capture_dimensions import OUTPUT_SHA256 as DIMENSIONS_OTHER_SHA256
 from patch_capture_dimensions import PINNED_OUTPUT_SHA256 as DIMENSIONS_SHA256
@@ -49,6 +51,16 @@ REVIEWED.update(
 REVIEWED.update(
     dict.fromkeys(
         CLIENT_2510_HASHES, "2258291f5c1ceeb5ccc9a4026641138414c18651a43cc16f127aa49e96bf5ce3"
+    )
+)
+REVIEWED.update(
+    dict.fromkeys(
+        CLIENT_2531_HASHES, "144ae0750ef293ddaaa14774cc03d835f23fb49ec5b24ff2dd3bc780238f8fea"
+    )
+)
+REVIEWED.update(
+    dict.fromkeys(
+        CLIENT_2532_HASHES, "175b5eb9f85d67ecaffa87e3ae8c5047c09ebebd70a198df8a5f16632255fe3f"
     )
 )
 extend_reviewed(REVIEWED)

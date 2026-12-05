@@ -10,6 +10,8 @@ from native_client_2472 import HASHES as CLIENT_2472_HASHES
 from native_client_2483 import HASHES as CLIENT_2483_HASHES
 from native_client_2484 import HASHES as CLIENT_2484_HASHES
 from native_client_2510 import HASHES as CLIENT_2510_HASHES
+from native_client_2531 import HASHES as CLIENT_2531_HASHES
+from native_client_2532 import HASHES as CLIENT_2532_HASHES
 from native_elf import inspect_module
 from patch_capture_dimensions import OUTPUT_SHA256 as DIMENSIONS_OTHER_SHA256
 from patch_capture_dimensions import PINNED_OUTPUT_SHA256 as DIMENSIONS_SHA256
@@ -74,6 +76,24 @@ REVIEWED.update(
         (
             "177c4882e4c73a993a6c6a213a6564a1ff023bad1ec2c091400c2386196da230",
             "987cf7ae1e910dbce1c0dad410391604fde751dfc63c308d1a6ebd522e28c57c",
+        ),
+    )
+)
+REVIEWED.update(
+    dict.fromkeys(
+        CLIENT_2531_HASHES,
+        (
+            "0ec15411d33a8ac37bd4a07638846d64020f250d430e4795c2d4596483ed0fae",
+            "47ccee3da70713c2def5c60caac56764e8d8335beb6ee8699513b0f22f7a44cc",
+        ),
+    )
+)
+REVIEWED.update(
+    dict.fromkeys(
+        CLIENT_2532_HASHES,
+        (
+            "afc15685f4458311f8721919e8f6f2b4c937dbb8e8d941f383d7e8b88851f699",
+            "d6953ff90d558baf5168dcba3615741a93f9edfbc44b1593da840c286a44ab75",
         ),
     )
 )

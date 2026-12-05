@@ -73,13 +73,11 @@ The first successful sandbox launch also identified `libpulse.so.0` as a require
 voice-module dependency. The package now declares `libpulse` as required, rather
 than relying on a system Electron package to bring it in. Clean Arch packaging
 checks inspect the native modules for unresolved shared libraries.
-There is one explicit exception: the unchanged `discord_dispatch.node` shipped in
-all three locks needs `libssl.so.1.1` and `libcrypto.so.1.1`. [Nixpkgs' merged fix](https://github.com/NixOS/nixpkgs/pull/517309)
-documents this module as effectively unused and omits that legacy dependency.
-The packaging check records these missing libraries and permits them only for
-the inspected module SHA-256, never for voice/Krisp or a changed dispatch binary.
-This preserves the existing package's module contents; it does not establish
-working dispatch functionality on a machine without OpenSSL 1.1.
+The packaging check permits missing `libssl.so.1.1` and `libcrypto.so.1.1` for
+reviewed `discord_dispatch.node` hashes. It records the missing libraries and
+rejects other missing dependencies. The optional dispatch feature still
+requires OpenSSL 1.1 on the host. [Nixpkgs' merged fix](https://github.com/NixOS/nixpkgs/pull/517309)
+documents the original packaging exception.
 
 ## Release workflow
 
@@ -119,6 +117,21 @@ The fixture passes against the compiled reference on native Wayland. Native CI
 runs it against downloaded compiler artifacts under Xvfb, alongside the separate
 native-sink video delivery and offline Krisp checks. A passing lifecycle test
 alone does not establish native-sink delivery or a working Discord call.
+
+## Xwayland disconnect
+
+From a Wayland session, run the disposable X server fixture with a patched
+runtime and the verified `discord_utils.node` from the selected client lock.
+
+```sh
+uv run python scripts/check_x_display_disconnect.py \
+  --runtime /path/to/runtime/electron \
+  --utils /path/to/discord_utils.node --x-server Xwayland
+```
+
+The script defaults to Xvfb. Both variants stop the private X server after
+Discord's input watchers start in the main process and renderer. Both processes
+must observe the disconnect, answer a native idle query and exit cleanly.
 
 ## Baseline measured on 23 October 2026
 

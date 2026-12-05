@@ -18,6 +18,8 @@ import native_client_2472
 import native_client_2483
 import native_client_2484
 import native_client_2510
+import native_client_2531
+import native_client_2532
 import patch_capture_chroma as chroma
 import patch_decoder_eagain as decoder
 from native_elf import write_verified_binary
@@ -45,7 +47,9 @@ PINNED_OFFSET = 0x15719AE
 
 def reviewed(digest):
     current = (
-        native_client_2510.reviewed("dimensions", digest)
+        native_client_2532.reviewed("dimensions", digest)
+        or native_client_2531.reviewed("dimensions", digest)
+        or native_client_2510.reviewed("dimensions", digest)
         or native_client_2484.reviewed("dimensions", digest)
         or native_client_2483.reviewed("dimensions", digest)
         or native_client_2472.reviewed("dimensions", digest)

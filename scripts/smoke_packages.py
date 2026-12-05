@@ -40,6 +40,8 @@ def missing_libraries(relative: str, checksum: str, listing: str) -> list[str]:
             "fe521f1d6baff8885990860f8c7a3beea5c5feb70d75ec4a0d1e2da0a3dfa618",
             "3735dc180a0249055ed90348a03efef2ad1f97ec6a8c516c2796ad4f5830b910",
             "acffefaeb4b0ae2031283f26d621ddbe5484918a300a0b9e1790127392df26d8",
+            "c3de3c3f725472f8f9be415a820f2d74a1f4b4afa21c4377b823f3918d735063",
+            "ca8b4a5992fbdf03ae65ece67cd411b45552b3a9219e702ea14c7932a3136d84",
         }
         and set(missing) <= {"libssl.so.1.1", "libcrypto.so.1.1"}
     )

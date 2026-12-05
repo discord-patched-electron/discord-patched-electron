@@ -342,7 +342,7 @@ def hevc_scope(elf) -> dict:
     def unique(suffix):
         matches = [s for s in symbols.iter_symbols() if s.name.endswith(suffix)]
         if len(matches) != 1 or not matches[0]["st_value"]:
-            raise ValueError("Reviewed HEVC accessor changed: " + suffix)
+            raise ValueError(f"Reviewed HEVC accessor changed: {suffix}")
         return matches[0]
 
     linkage = []
@@ -382,7 +382,9 @@ def hevc_scope(elf) -> dict:
     at = descriptor["st_value"] - section["sh_addr"]
     if section.data()[at : at + 17] != bytes.fromhex("83bfb00000000274084883c7084889f8c3"):
         raise ValueError("Reviewed NV12 descriptor ownership layout changed")
-    drop = unique("13capture_linux10LinuxFrameE9drop_slowBI_")
+    drop = unique(
+        ("13capture_linux10LinuxFrameE9drop_slowBI_", "13capture_linux10LinuxFrameE9drop_slowBN_")
+    )
     linkage.extend(
         (
             descriptor["st_value"],
@@ -473,6 +475,21 @@ def software_av1_scope(elf):
         "7ReleaseEv",
     )
     reviewed = (
+        # Canary 1.0.2532 voice revision 2 retains the dav1d ABI and call targets.
+        (
+            "e0f83e557300877dfe490394ed751aefab857eecb7915472d15fec356808ff93",
+            "27252c7aa3ce5dece7dc9711e0d212577e707c24d1813b2bc9d264aca2d04506",
+            "eeba154a178bddbf08893f4b172294edb60e6239ce511a6a4cff44e0c9a146a6",
+            "b82d732aadb5c445ebedcdd53d465ca43a2d4a7e755df740b57060b16fd24f56",
+            "fc761d37b6a4d9132e65ff5a95a92345b707ce2d2d96142d9308cc4640009581",
+        ),
+        (
+            "7bcbe299326e7f2ec0bdbede57ad829ef2b01c7f3a2236c7a64707b58550429a",
+            "26bb635e74c89ef4d30547217bebe160fc20744467389fbe4c8d4ceef2dcdc8f",
+            "09a4263e22b75c680ff9579c2b70624d1ff6b59233d87600e9789b59c6363230",
+            "15f0b85ff2f27bc5c162c51e2da64827198d8c04c1440a915744fdb1796f9aed",
+            "b1f5ef0df4afe6789e8a1c282128d9d3cefb4db528e70c8b50a2c27d837cfd66",
+        ),
         # Canary 1.0.2510: canonical bodies, call targets and literals match 2484.
         (
             "b7586cf8afd02e8d02890fd55431edd1748168e120b4a3d9c1bfe12348801b23",

@@ -1,0 +1,104 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index 8ab797327a3..2172c9fcadc 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -1943,6 +1943,7 @@ if (is_mac) {
+     if (is_linux) {
+       ldflags = [
+         "-pie",
++        "-Wl,--export-dynamic-symbol=XOpenDisplay",
+ 
+         # Required for exporting all symbols of libuv.
+         "-Wl,--whole-archive",
+diff --git a/shell/app/electron_main_linux.cc b/shell/app/electron_main_linux.cc
+index 60673d4577db2b77aaaa4d2fdf558c679e250cdb..41d5a8876476250c149047471f23456253cd67ab 100644
+--- a/shell/app/electron_main_linux.cc
++++ b/shell/app/electron_main_linux.cc
+@@ -2,6 +2,7 @@
+ // Use of this source code is governed by the MIT license that can be
+ // found in the LICENSE file.
+ 
++#include <dlfcn.h>
+ #include <fcntl.h>
+ #include <unistd.h>
+ 
+@@ -23,6 +24,8 @@
+ #include "shell/common/electron_constants.h"
+ #include "shell/common/uv_includes.h"
+ 
++struct _XDisplay;
++
+ namespace {
+ 
+ [[nodiscard]] bool IsEnvSet(const base::cstring_view name) {
+@@ -30,6 +33,36 @@ namespace {
+   return indicator && *indicator;
+ }
+ 
++using ExitHandler = void (*)(_XDisplay*, void*);
++using SetExitHandler = void (*)(_XDisplay*, ExitHandler, void*);
++SetExitHandler set_display_exit_handler = nullptr;
++
++// Discord's input watcher registers a per-display exit handler to stop its
++// X11 poll on disconnect. Xlib's default process-wide handler calls exit()
++// before that callback can run. Let each display apply its own exit policy.
++void EnableXlibDisplayExitHandlers() {
++  void* library = dlopen("libX11.so.6", RTLD_NOW | RTLD_LOCAL);
++  if (!library)
++    return;
++  using Handler = int (*)(_XDisplay*);
++  using SetHandler = Handler (*)(Handler);
++  auto set_handler = reinterpret_cast<SetHandler>(
++      dlsym(library, "XSetIOErrorHandler"));
++  auto default_handler = reinterpret_cast<Handler>(
++      dlsym(library, "_XDefaultIOError"));
++  auto set_exit = reinterpret_cast<SetExitHandler>(
++      dlsym(library, "XSetIOErrorExitHandler"));
++  if (set_handler && default_handler && set_exit) {
++    Handler previous = set_handler(+[](_XDisplay*) { return 0; });
++    if (previous == default_handler) {
++      set_display_exit_handler = set_exit;
++      return;  // Pin the library while these callbacks are installed.
++    }
++    set_handler(previous);
++  }
++  dlclose(library);
++}
++
+ // Linux grows the descriptor table in powers of two and, once the process has
+ // threads, each expansion waits out an RCU grace period (tens of ms). Growing
+ // it to 1024 entries now is free; content's zygote does the same for the
+@@ -46,8 +79,33 @@ void PreallocateFileDescriptorTable() {
+ 
+ }  // namespace
+ 
++// discord_utils uses separate X connections for its input watcher, process
++// observer and window PID lookup. Only the watcher sets its own exit policy.
++// In particular, XCloseDisplay on the observer can encounter the disconnect
++// during shutdown, long after the watcher successfully stopped polling.
++extern "C" __attribute__((visibility("default"))) _XDisplay* XOpenDisplay(
++    const char* name) {
++  using OpenDisplay = _XDisplay* (*)(const char*);
++  static const auto open_display =
++      reinterpret_cast<OpenDisplay>(dlsym(RTLD_NEXT, "XOpenDisplay"));
++  _XDisplay* display = open_display ? open_display(name) : nullptr;
++  Dl_info caller{};
++  if (display && set_display_exit_handler &&
++      dladdr(__builtin_return_address(0), &caller) && caller.dli_fname) {
++    // SAFETY: dladdr returns a NUL-terminated link-map filename on success.
++    const auto filename = UNSAFE_BUFFERS(base::cstring_view(caller.dli_fname));
++    if (filename == "discord_utils.node" ||
++        filename.ends_with("/discord_utils.node")) {
++      set_display_exit_handler(display, +[](_XDisplay*, void*) {}, nullptr);
++    }
++  }
++  return display;
++}
++
+ int main(int argc, char* argv[]) {
+   FixStdioStreams();
++  if (IsEnvSet("WAYLAND_DISPLAY") || IsEnvSet("WAYLAND_SOCKET"))
++    EnableXlibDisplayExitHandlers();
+ 
+   // Chromium expects the original argv in its original memory location
+   // to update /proc/<pid>/cmdline.
