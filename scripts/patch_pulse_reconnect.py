@@ -22,6 +22,7 @@ from native_client_2484 import STAGES as CLIENT_2484_STAGES
 from native_client_2510 import STAGES as CLIENT_2510_STAGES
 from native_client_2531 import STAGES as CLIENT_2531_STAGES
 from native_client_2532 import STAGES as CLIENT_2532_STAGES
+from native_client_2532 import STAGES_2541 as CLIENT_2541_STAGES
 from native_elf import write_verified_binary
 from patch_video_pacing import REVIEWED
 
@@ -36,6 +37,7 @@ def chains():
         CLIENT_2510_STAGES["pulse-reconnect"],
         CLIENT_2531_STAGES["pulse-reconnect"],
         CLIENT_2532_STAGES["pulse-reconnect"],
+        CLIENT_2541_STAGES["pulse-reconnect"],
     )
 
 

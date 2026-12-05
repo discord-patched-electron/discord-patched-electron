@@ -86,16 +86,61 @@ STAGES = {
         ),
     ),
 }
-HASHES = {digest for before, after, _ in STAGES.values() for digest in (before, after)}
+# Canary 1.0.2541 retains the reviewed allocated sections except the ELF build ID.
+STAGES_2541 = {
+    "hrd": (
+        "b88f4786a9011d259ac78d11dbd3aa9b8eb14d46643f6ef3f5ad86b7155d897f",
+        "4030c0dbee5f086181eac4fc3437a964e016c1dfe5233a431edd271c153f93c1",
+        STAGES["hrd"][2],
+    ),
+    "dimensions": (
+        "4030c0dbee5f086181eac4fc3437a964e016c1dfe5233a431edd271c153f93c1",
+        "5099bc1646806cfe8b9fe24cb38e3aafa6db8f8b2371aa0044c631089ecb1ee4",
+        STAGES["dimensions"][2],
+    ),
+    "decoder": (
+        "5099bc1646806cfe8b9fe24cb38e3aafa6db8f8b2371aa0044c631089ecb1ee4",
+        "9b09ea27faf6f5f34e2de6be3dcd5ad2d0065a3479e5ea7accc8076422325889",
+        STAGES["decoder"][2],
+    ),
+    "chroma": (
+        "9b09ea27faf6f5f34e2de6be3dcd5ad2d0065a3479e5ea7accc8076422325889",
+        "95f7d04457ad458cd416e2493c02cc3ca1f4fb32e5480f494f61b60528648967",
+        STAGES["chroma"][2],
+    ),
+    "clock": (
+        "95f7d04457ad458cd416e2493c02cc3ca1f4fb32e5480f494f61b60528648967",
+        "2b0ddce549eff004480b06fb59f36c57f53ff8266d6cfc9ab46091a51423a906",
+        STAGES["clock"][2],
+    ),
+    "pacing": (
+        "2b0ddce549eff004480b06fb59f36c57f53ff8266d6cfc9ab46091a51423a906",
+        "80047646d10e0720093150b4803c768f25a79d0eba3c1f079e1ae65fcf2a9d3e",
+        STAGES["pacing"][2],
+    ),
+    "pulse-reconnect": (
+        "80047646d10e0720093150b4803c768f25a79d0eba3c1f079e1ae65fcf2a9d3e",
+        "af60afb19468d8dd270e0a821ed9bb902326a851cc2a3301ac72d4e4aab9bf14",
+        STAGES["pulse-reconnect"][2],
+    ),
+}
+REVISIONS = (STAGES, STAGES_2541)
+HASHES = {
+    digest
+    for revision in REVISIONS
+    for before, after, _ in revision.values()
+    for digest in (before, after)
+}
 
 
 def reviewed(stage, digest):
-    before, after, sites = STAGES[stage]
-    if digest in (before, after):
-        return before, after, sites
-    later = False
-    for name, (_, output, _) in STAGES.items():
-        later = later or name == stage
-        if later and digest == output:
-            return digest, digest, sites
+    for revision in REVISIONS:
+        before, after, sites = revision[stage]
+        if digest in (before, after):
+            return before, after, sites
+        later = False
+        for name, (_, output, _) in revision.items():
+            later = later or name == stage
+            if later and digest == output:
+                return digest, digest, sites
     return None

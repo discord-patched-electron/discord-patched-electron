@@ -578,3 +578,10 @@ application-update fixture activates the candidate without downloading Electron
 again. Vencord and Equicord pass installation, self-update, package-update
 preservation, relaunch and uninstall. Compiler and runtime reports are in
 `out/update-2540/`.
+
+Canary 1.0.2541 retains the reviewed voice binary's allocated code, data and
+relocations. Only its build ID differs in the allocated ELF sections.
+`scripts/native_client_2532.py` records the ordered patch hashes for this
+revision. The verified archives and 26 changed member entries against 1.0.2540
+are under `out/release-2541/`. The exact alpha.16 runtime passes the Xwayland
+disconnect check with the new input module.
