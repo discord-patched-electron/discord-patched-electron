@@ -485,3 +485,96 @@ ciphertext and same-profile persistence pass with synthetic data. HEVC VA-API
 delivery passes with the Electron receiver; the unsupported native software
 receiver attempt remains as a failure. Main-process frame-capture lifetime/GC
 passes explicit stop, immediate stop, source destruction and consumer destruction. The earlier retained-runtime results remain distinct from the exact alpha.13 qualification described above.
+
+### Canary 1.0.2540 and Electron 46.0.0-alpha.16
+
+Canary 1.0.2540 comes from live manifest SHA-256
+`fe670ac0e256b5e2221b3f6ccde3c1c19afd67df96e09550434ae523d16d9704`.
+`out/update-2540/` retains the verified archives, 54 changed member entries
+and 74 text hunk dispositions against the approved 1.0.2514 client. It also
+retains focused comparisons against the reviewed 1.0.2532 snapshot. The
+bootstrap and desktop core preserve background-start behavior and defer
+window-state restoration until the main window shows. DPE's OpenAsar entry
+continues to deliver bounded Discord URLs to the desktop core.
+
+The 1.0.2540 voice binary is byte-identical to 1.0.2532 voice revision 2.
+Its `discord_utils.node` has SHA-256
+`c4855b062336db2156804dce72276790004edb3077d722cdd5da5aeb711773d3`.
+All 3,853 canonical function bodies match the reviewed utils revision 3,
+and the private Xwayland fixture passes with the fix loaded. The dispatch
+addon retains its reviewed wrapper, dynamic exports and OpenSSL 1.1
+dependency pair.
+
+The approved comparison is Canary 1.0.2514 from source
+`93f3bad9389d5c39be748bd153178616bc2085d0` and state
+`dba812efee950e77ad09ad8d2ba6261e12a960f6`. The first 1.0.2532 snapshot comes
+from state `830682028f4f4233bae8584a69db2c0d19ca4535`. The verified archive
+hashes, 54 changed payload and ASAR entries, formatted diffs and ELF inventories
+are under `out/update-2532/`. The live manifest subsequently published voice
+revision 2 and utils revision 3 for the same host. The final client pins use
+manifest SHA-256
+`c65e30e8b7528bd2266cd08c31ceb23db78fcc6a448b10a3ab9b4b0a6944a56f`.
+The two changed archives and five changed member entries are inventoried
+against the first snapshot under `out/update-2532/revised/`.
+
+The input watcher can terminate Discord's main process and renderer when
+Xwayland exits. Xlib's default process-wide error handler exits before Discord's
+per-display callback runs. On Wayland, the Electron port defers to each display's
+exit handler when Xlib still has its default global handler. It gives
+`discord_utils.node` connections a nonfatal default so the observer can also
+close a disconnected display. The watcher's own handler still stops polling.
+This needs an Xlib with `XSetIOErrorExitHandler`.
+
+`scripts/check_x_display_disconnect.py` runs on a Wayland session with a private
+Xvfb server or `--x-server Xwayland`. With the 1.0.2540 input module, the
+unpatched alpha.13 runtime exits when the private server stops. The same
+runtime with the fix loaded as a test library keeps both processes alive,
+answers native idle queries and exits cleanly. The linked alpha.16 runtime
+passes both Xvfb and Xwayland variants against Canary 1.0.2540 without a
+test library. A live call through Discord's system picker remains outside
+this synthetic coverage.
+
+The first voice port in `scripts/native_client_2531.py` applies to the original voice
+hash `546c055c44d5c555c04841eb70b0177736a9d6485a3bd127d1738d470161dc9c`
+and produces `552bd0b8a9bf837f8c96b0f084af9eba7861d1f6239a87d9e1f1f81e70705a64`.
+Voice revision 2 changes the WebRTC audio device helper's callback and teardown
+logic and relocates the reviewed patch sites and hook targets. Its original
+hash is `aebf08477791277033889cf5cb961d90e7402f76022ddb2b86588a49dc9cdbad`.
+`scripts/native_client_2532.py` produces
+`3a173df843dd9219c832b6c0f44cf43ef8d5b1c0a15ff21d1afdedbfe555ead4`.
+The selected PipeWire storage stays at `0x226fb90`. Python and Rust both verify
+the relocated picker, wake and encoder entry points. The ordered patch chain
+is idempotent. Utils revision 3 preserves the canonical function bodies and
+passes the Xwayland disconnect regression with the fix loaded.
+
+On the verified alpha.13 runtime, the first 1.0.2532 snapshot passed bundled-native
+and patched-native module checks, offline Krisp, portable startup and relaunch,
+both mod lifecycles, and synthetic VP8, H.264, HEVC and AV1 delivery. The private
+niri and PipeWire fixture verified portal capture, source recovery, application
+exit and audio-route cleanup. Arch packaging passed its dummy-runtime check
+with the candidate's exact dispatch hash and unchanged OpenSSL 1.1 dependencies.
+The revised snapshot also passes bundled-native checks, portable startup and
+relaunch, VP8, H.264, HEVC and AV1 delivery, isolated application audio and device
+queries. The Wayland fixture passes with voice startup before sharing.
+
+The native-only upstream bootstrap registers packaged modules with its updater
+disabled. Its pre-ready GPU query serves a Windows workaround and is skipped
+on Linux in the private bundled-client build.
+
+Electron alpha.16 pins upstream `814c554b9640990704075aa268d70d2090d02138` and
+assembled tree `ca49475bf7f63fc58bfdaf65e53ea174034f3896`. The comparison from
+alpha.13 covers 317 files and 566 hunks in `out/update-2532/electron.diff`.
+The Node 26.14.0 port drops two obsolete test-only patch entries from the
+dependency series. The imported Discord integration patch remains pinned.
+
+The locally linked runtime archive has SHA-256
+`9a3f75a319997e7b11e0fe8084ad62ed013dd2265f1f7c72a2bd840c4c3b8b1a`.
+The exact 1.0.2540 application and runtime pass fresh-profile startup and
+relaunch, module APIs, popouts, native bridge and offline Krisp, frame-capture
+teardown, safeStorage, isolated app audio and portal capture with application
+exit and route cleanup. Synthetic VP8, H.264, HEVC and AV1 all deliver decoded
+frames. Local package validation passes for all five formats. The signed
+application-update fixture activates the candidate without downloading Electron
+again. Vencord and Equicord pass installation, self-update, package-update
+preservation, relaunch and uninstall. Compiler and runtime reports are in
+`out/update-2540/`.

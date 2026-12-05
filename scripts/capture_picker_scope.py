@@ -10,6 +10,8 @@ from native_client_2472 import HASHES as CLIENT_2472_HASHES
 from native_client_2483 import HASHES as CLIENT_2483_HASHES
 from native_client_2484 import HASHES as CLIENT_2484_HASHES
 from native_client_2510 import HASHES as CLIENT_2510_HASHES
+from native_client_2531 import HASHES as CLIENT_2531_HASHES
+from native_client_2532 import HASHES as CLIENT_2532_HASHES
 from native_elf import inspect_module
 from patch_capture_dimensions import OUTPUT_SHA256 as DIMENSIONS_OTHER_SHA256
 from patch_capture_dimensions import PINNED_OUTPUT_SHA256 as DIMENSIONS_SHA256
@@ -28,10 +30,18 @@ REVIEWED.update(dict.fromkeys(CLIENT_2472_HASHES, 0x231FB90))
 REVIEWED.update(dict.fromkeys(CLIENT_2483_HASHES, 0x2323C10))
 REVIEWED.update(dict.fromkeys(CLIENT_2484_HASHES, 0x2326C10))
 REVIEWED.update(dict.fromkeys(CLIENT_2510_HASHES, 0x232BC10))
+REVIEWED.update(dict.fromkeys(CLIENT_2531_HASHES | CLIENT_2532_HASHES, 0x226FB90))
 extend_reviewed(REVIEWED)
 
 
 WAKE_OFFSETS = {
+    0x226FB90: (
+        (0xE5053D, 0xE06520),
+        (0xE4FE95, 0xE06630),
+        (0xE14F0E, 0xE06630),
+        (0xDE0E1F, 0xDD61A0),
+        (0xDE0E47, 0xDFDBE0),
+    ),
     0x232BC10: (
         (15409725, 15319584),
         (15456134, 15319856),
@@ -98,7 +108,30 @@ WAKE_CONTEXT = (
 )
 
 
-def wake_scope(elf, symbols, revision):
+WAKE_OFFSETS_2532 = (
+    (0xE5083D, 0xE06820),
+    (0xE50195, 0xE06930),
+    (0xE1520E, 0xE06930),
+    (0xDE111F, 0xDD64A0),
+    (0xDE1147, 0xDFDEE0),
+)
+WAKE_CONTEXT_2531 = (
+    WAKE_CONTEXT[0],
+    ("gpu", "23process_pipewire_stream", "5write", 179, "4889df4889c6", "e99feaffff"),
+    ("cpu", "19process_memfd_frame", "5write", 179, "4c89ff4889c6", "488dbc2430010000"),
+    (
+        "receive",
+        "19capture_thread_main",
+        "12recv_timeout",
+        247,
+        "89d14889ef4c89fe4889c2",
+        "488b8424280100004883f8ff0f85e200000080bc2430010000000f851f05",
+    ),
+    ("overdue", "19capture_thread_main", "7overdue", 26, "4889df", "84c0749f"),
+)
+
+
+def wake_scope(elf, symbols, selection, show):
     def read(address, size):
         for section in elf.iter_sections():
             offset = address - section["sh_addr"]
@@ -118,7 +151,9 @@ def wake_scope(elf, symbols, revision):
                 symbol = linked.get_symbol(relocation["r_info_sym"])
                 relocations[relocation["r_offset"]] = symbol["st_value"]
     result = {"abi": 1}
-    for (call, target), context in zip(WAKE_OFFSETS[revision], WAKE_CONTEXT, strict=True):
+    contexts = WAKE_CONTEXT_2531 if selection == 0x226FB90 else WAKE_CONTEXT
+    offsets = WAKE_OFFSETS_2532 if show == 0xDC0270 else WAKE_OFFSETS[selection]
+    for (call, target), context in zip(offsets, contexts, strict=True):
         label, host_name, target_name, target_size, before, after = context
         hosts = [
             s
@@ -163,7 +198,11 @@ def scope(module: Path, *, inspection=None) -> dict:
         symbols = list(table.iter_symbols())
         result["direct"] = direct_scope(elf, symbols, digest)
         for label, name, size in (
-            ("show", "cc_linux_show_picker", 217),
+            (
+                "show",
+                "cc_linux_show_picker",
+                199 if digest in CLIENT_2531_HASHES | CLIENT_2532_HASHES else 217,
+            ),
             ("new", "cc_linux_capture_new", 127),
             ("destroy", "cc_linux_capture_destroy", 264),
             ("update", "cc_linux_capture_update", 141),
@@ -195,7 +234,7 @@ def scope(module: Path, *, inspection=None) -> dict:
             if len(matches) != 1 or matches[0]["st_size"] != size:
                 raise ValueError("Reviewed capture delivery C ABI symbol changed")
             result["delivery"][label] = matches[0]["st_value"]
-        result["wake"] = wake_scope(elf, symbols, REVIEWED[digest])
+        result["wake"] = wake_scope(elf, symbols, REVIEWED[digest], result["show"]["target"])
         result["selection"] = {}
         base = REVIEWED[digest]
         for label, name, size, address in (

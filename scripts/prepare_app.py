@@ -55,14 +55,34 @@ def patch_bundle(
             '"build_info.json")),disableUpdater:',
             '"build_info.json")),localModulesRoot:process.env.DPE_APP_ROOT+"/modules",disableUpdater:',
         )
-    # A package manager owns both host and modules. The legacy updater already
-    # skips module updates for localModulesRoot, but otherwise blocks the entire
-    # app whenever Discord publishes a newer host while CI is still compiling.
-    text = replace(
-        text,
-        'skipHostUpdate=settings?.get("SKIP_HOST_UPDATE")||!hostUpdatable',
-        'skipHostUpdate=locallyInstalledModules||settings?.get("SKIP_HOST_UPDATE")||!hostUpdatable',
-    )
+    legacy_host_gate = 'skipHostUpdate=settings?.get("SKIP_HOST_UPDATE")||!hostUpdatable'
+    if legacy_host_gate in text:
+        # The legacy updater already skips module updates for localModulesRoot.
+        text = replace(
+            text,
+            legacy_host_gate,
+            "skipHostUpdate=locallyInstalledModules||"
+            + legacy_host_gate.removeprefix("skipHostUpdate="),
+        )
+    else:
+        # The native-only bootstrap registers package modules when its updater
+        # is disabled. Upstream normally enables this mode only in development.
+        native_update_gate = (
+            'disableUpdater:buildInfo.disableUpdater||"development"===buildInfo.releaseChannel'
+        )
+        text = replace(
+            text,
+            native_update_gate,
+            "disableUpdater:null!=buildInfo.localModulesRoot||"
+            + native_update_gate.removeprefix("disableUpdater:"),
+        )
+        # Discord's workaround applies to Windows. Querying GPU info before
+        # app readiness can initialize Chromium's GPU manager too early on Linux.
+        text = replace(
+            text,
+            "setGPUFlags().then(app.whenReady)",
+            '("win32"===process.platform?setGPUFlags():Promise.resolve()).then(app.whenReady)',
+        )
     text = replace(text, "Exec=${exePath}", f"Exec=/usr/bin/{package}")
     return replace(
         text,
@@ -100,13 +120,15 @@ def prepare(
             patch_bundle(bundle.read_text(), package, install_root, portable=portable)
         )
         splash = extracted / "splashScreenPreload.js"
-        splash.write_text(
-            replace(
-                splash.read_text(),
-                "process.resourcesPath",
-                resource_path(package, install_root, portable),
+        splash_text = splash.read_text()
+        if "process.resourcesPath" in splash_text:
+            splash.write_text(
+                replace(
+                    splash_text,
+                    "process.resourcesPath",
+                    resource_path(package, install_root, portable),
+                )
             )
-        )
         metadata = read_json(extracted / "package.json")
         metadata["desktopName"] = desktop_id(discord) + ".desktop"
         write_json(extracted / "package.json", metadata)

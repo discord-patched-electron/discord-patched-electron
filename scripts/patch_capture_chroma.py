@@ -13,6 +13,8 @@ import native_client_2472
 import native_client_2483
 import native_client_2484
 import native_client_2510
+import native_client_2531
+import native_client_2532
 from common import ROOT
 from native_elf import write_verified_binary
 from patch_presentation_clock import OUTPUT_BASES
@@ -45,7 +47,9 @@ def extend_reviewed(reviewed):
 
 def reviewed(digest):
     current = (
-        native_client_2510.reviewed("chroma", digest)
+        native_client_2532.reviewed("chroma", digest)
+        or native_client_2531.reviewed("chroma", digest)
+        or native_client_2510.reviewed("chroma", digest)
         or native_client_2484.reviewed("chroma", digest)
         or native_client_2483.reviewed("chroma", digest)
         or native_client_2472.reviewed("chroma", digest)

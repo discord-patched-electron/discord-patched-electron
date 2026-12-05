@@ -41,8 +41,8 @@
       }
     },
     "46": {
-      "anchor_commit": "d5343c16c17bbab06ea769b0f4b7633e846e4169",
-      "candidate_tree": "55919c846464f66640308b08ea27a565540db91c",
+      "anchor_commit": "814c554b9640990704075aa268d70d2090d02138",
+      "candidate_tree": "ca49475bf7f63fc58bfdaf65e53ea174034f3896",
       "dependency_notes": {
         "chromium/add_missing_lock_annotation.patch": "Omitted from dependency series: upstream Environment::Create already has EXCLUSIVE_LOCKS_REQUIRED(GetLock()).",
         "chromium/av_add_ability_to_get_native_gpu-backed_textures_out_of_chromium.patch": "Preserve frame-scoped audio authorization and resolve every pending RestrictionTarget resolver with the Discord capture token.",
@@ -110,6 +110,14 @@
         {
           "patch": "patches/ports/46/alpha13-shared-memory.patch",
           "patch_sha256": "cae2c374fd1bf3abc5082d06e7d17668ed080f5aa6640d8b2c901e399c175fc8"
+        },
+        {
+          "patch": "patches/ports/46/xwayland-input-disconnect.patch",
+          "patch_sha256": "1e7809f722f523f8cd8dfaf375c83cea3e7a869efada3dae60607abffbdf39f2"
+        },
+        {
+          "patch": "patches/ports/46/alpha16-node-series.patch",
+          "patch_sha256": "30b4e4c2246188034cf2216d553d8ae1b82362895c601ecb30dd268ec6206d70"
         }
       ],
       "patch": "patches/ports/46/compatibility.patch",

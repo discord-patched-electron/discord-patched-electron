@@ -302,7 +302,22 @@ fn install_levels(filename: &CStr, offsets: &[u32]) -> Result<()> {
         return Ok(());
     }
     let target = function(&module, offsets[0])?;
-    exact(&module, target, &[0x48, 0x81, 0xec, 0xec, 1, 0, 0])?;
+    if matches!(offsets[0], 0xdcde50 | 0xdce150) {
+        // These revisions write the sequence header directly into the output record.
+        exact(
+            &module,
+            target,
+            &[0x48, 0x89, 0xf8, 0x44, 0x0f, 0xb7, 0x42, 0x07],
+        )?;
+        exact(
+            &module,
+            target + 0x6e,
+            &[0x66, 0x0f, 0x7e, 0x88, 0xd4, 2, 0, 0],
+        )?;
+        exact(&module, target + 0xe7, &[0xc6, 0x40, 0x36, 0])?;
+    } else {
+        exact(&module, target, &[0x48, 0x81, 0xec, 0xec, 1, 0, 0])?;
+    }
     let sites = [module.address(offsets[1])?, module.address(offsets[2])?];
     if sites[1] <= sites[0] || sites[1] - sites[0] > 65536 {
         return Err(c"AV1 constructor calls differ from review.");

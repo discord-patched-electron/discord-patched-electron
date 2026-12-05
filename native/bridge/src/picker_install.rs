@@ -175,6 +175,7 @@ unsafe fn install(env: Env, info: Info) -> Result<Value, &'static CStr> {
         0xe412b0 => 0x2323c10,
         0xe42cb0 => 0x2326c10,
         0xe469b0 => 0x232bc10,
+        0xdbff70 | 0xdc0270 => 0x226fb90,
         _ => return Err(c"Unreviewed native selected storage."),
     };
     let selected = [selection, selection + 0x50, selection + 0x58];
@@ -332,6 +333,14 @@ unsafe fn install_wake(env: Env, info: Info) -> Result<bool, &'static CStr> {
         0xe412b0 => WAKE_OFFSETS[2],
         0xe42cb0 => WAKE_OFFSETS[1],
         0xe469b0 => WAKE_OFFSETS[0],
+        0xdbff70 => [
+            0xe5053d, 0xe06520, 0xe4fe95, 0xe06630, 0xe14f0e, 0xe06630, 0xde0e1f, 0xdd61a0,
+            0xde0e47, 0xdfdbe0,
+        ],
+        0xdc0270 => [
+            0xe5083d, 0xe06820, 0xe50195, 0xe06930, 0xe1520e, 0xe06930, 0xde111f, 0xdd64a0,
+            0xde1147, 0xdfdee0,
+        ],
         _ => return Ok(false),
     };
     if offsets != expected {
@@ -343,7 +352,7 @@ unsafe fn install_wake(env: Env, info: Info) -> Result<bool, &'static CStr> {
     if !picker::dpe_picker_idle() {
         return Ok(false);
     }
-    let before: [&[u8]; 5] = [
+    let mut before: [&[u8]; 5] = [
         &[0x48, 0x8b, 0x7f, 0x18, 0x48, 0x83, 0xc7, 0x10],
         &[0x48, 0x89, 0xdf, 0x48, 0x89, 0xc6],
         &[0x4c, 0x89, 0xff, 0x48, 0x89, 0xc6],
@@ -352,13 +361,23 @@ unsafe fn install_wake(env: Env, info: Info) -> Result<bool, &'static CStr> {
         ],
         &[0x48, 0x89, 0xef],
     ];
-    let after: [&[u8]; 5] = [
+    let mut after: [&[u8]; 5] = [
         &[0x48, 0x89, 0xc2, 0x31, 0xc0, 0x59, 0xc3],
         &[0x31, 0xed],
         &[0x48, 0x8d, 0xbc, 0x24, 0, 1, 0, 0],
         &[0x48, 0x8b, 0x84, 0x24, 8, 1, 0, 0],
         &[0x84, 0xc0, 0x74, 0xa0],
     ];
+    if matches!(show, 0xdbff70 | 0xdc0270) {
+        before[3] = &[
+            0x89, 0xd1, 0x48, 0x89, 0xef, 0x4c, 0x89, 0xfe, 0x48, 0x89, 0xc2,
+        ];
+        before[4] = &[0x48, 0x89, 0xdf];
+        after[1] = &[0xe9, 0x9f, 0xea, 0xff, 0xff];
+        after[2] = &[0x48, 0x8d, 0xbc, 0x24, 0x30, 1, 0, 0];
+        after[3] = &[0x48, 0x8b, 0x84, 0x24, 0x28, 1, 0, 0];
+        after[4] = &[0x84, 0xc0, 0x74, 0x9f];
+    }
     let replacements = [
         delivery::dpe_delivery_read as *const () as usize,
         delivery::dpe_delivery_write as *const () as usize,
