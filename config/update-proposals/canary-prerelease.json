@@ -71,9 +71,9 @@
         "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2546/discord_sysimg/1/full.distro"
       },
       "discord_utils": {
-        "module_version": 2,
-        "sha256": "be703946df76be12ef5d9e7666bf1ec281ec89d949b5f03e5959c7ab16f44e2b",
-        "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2546/discord_utils/2/full.distro"
+        "module_version": 3,
+        "sha256": "924deb0c81a01486aa908ecf87b630bfc46bcb8094ee7dc3c58c39209791aee6",
+        "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2546/discord_utils/3/full.distro"
       },
       "discord_voice": {
         "module_version": 1,
@@ -89,7 +89,7 @@
     "version": "1.0.2546"
   },
   "client_version": "1.0.2546",
-  "clients_state": "22d3d1cc15a416233848b2574c717e95f12784db",
+  "clients_state": "2c844a51b1e2af0a150a5f43667f6d6c5c658a24",
   "electron_version": "46.0.0-alpha.16",
   "runtime": {
     "archive_sha256": "9a3f75a319997e7b11e0fe8084ad62ed013dd2265f1f7c72a2bd840c4c3b8b1a",
@@ -97,7 +97,7 @@
     "runtime_key": "a72114fea216b3bce374e744f3fa3d5e5f5257005622bfd89a1b093851c2329c"
   },
   "schema": 1,
-  "source_commit": "764dcd08151af1bfe831b993172846ed7cdc8fc1",
-  "tag": "v20261207015539.0.0-canary.78055c820f38d14b",
-  "version": "20261207.015539"
+  "source_commit": "4657e8f5bd2ae2943aa103f43473755be0481206",
+  "tag": "v20261207114549.0.0-canary.2225482a8ce93304",
+  "version": "20261207.114549"
 }
