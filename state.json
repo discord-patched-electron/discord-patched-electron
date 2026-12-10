@@ -45,7 +45,7 @@
       "at": "2026-11-12T03:57:24.272224+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "6df2bce80b40fe5f537220f71cfecb53bc17c07cb377e33a04227b4df501b6a1",
       "status": "completed"
     },
@@ -53,7 +53,7 @@
       "at": "2026-11-12T05:09:01.267082+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "6df2bce80b40fe5f537220f71cfecb53bc17c07cb377e33a04227b4df501b6a1",
       "status": "completed"
     },
@@ -61,7 +61,7 @@
       "at": "2026-11-12T12:58:30.452069+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "6df2bce80b40fe5f537220f71cfecb53bc17c07cb377e33a04227b4df501b6a1",
       "status": "completed"
     },
@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-10T05:08:31+00:00",
+      "provider_settled_at": "2026-12-10T19:55:30+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-10T05:08:31+00:00",
+    "at": "2026-12-10T19:55:30+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -493,6 +493,15 @@
       "requested_at": "2026-10-25T04:57:12.465247+00:00",
       "run": "40163674384",
       "status": "success"
+    },
+    "1b4e8e2f0dcfe7d85a7d75e1b2fbe36e0adccccc98964a9f79b919488d597450": {
+      "channel": "canary",
+      "client_digest": "5dde4b6a6b05c285b36e5110b85b1197fc835cce45cdc05e1f238e6b9bb32230",
+      "key": "1b4e8e2f0dcfe7d85a7d75e1b2fbe36e0adccccc98964a9f79b919488d597450",
+      "reference_run": "47453921140",
+      "requested_at": "2026-12-10T19:55:34.802922+00:00",
+      "run": "48633583714",
+      "status": "queued"
     },
     "1bb14007da4c65e8e29240413156a3b28ad1991b0d87f58f0a6742deac77a8fe": {
       "channel": "canary",
@@ -1503,14 +1512,14 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2572/discord_sysimg/1/full.distro"
         },
         "discord_utils": {
-          "module_version": 3,
-          "sha256": "dccb25c3f55bcae6a3b101fe26d48fd794e3d29543a90ceaf3a33ab216cb3214",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2572/discord_utils/3/full.distro"
+          "module_version": 5,
+          "sha256": "4c587c1a959a8436ecce1b774f8552901dcaf6c13a573936ff19be407fbb5b15",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2572/discord_utils/5/full.distro"
         },
         "discord_voice": {
-          "module_version": 1,
-          "sha256": "df6cac0ed56a6920160b63e6d129bf79e86f4ae3647e15e6313adf4d54b7b25d",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2572/discord_voice/1/full.distro"
+          "module_version": 2,
+          "sha256": "6a2a8e751fdcddb5e288f6d8c7b31a1065c633aa04179c21b2651ce0e3a82655",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2572/discord_voice/2/full.distro"
         },
         "discord_zstd": {
           "module_version": 1,
@@ -5548,5 +5557,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-10T05:07:06Z"
+  "security_checked_at": "2026-12-10T19:54:09Z"
 }
