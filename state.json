@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-17T19:54:01+00:00",
+      "provider_settled_at": "2026-12-17T22:55:11+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-17T19:54:01+00:00",
+    "at": "2026-12-17T22:55:11+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -132,9 +132,9 @@
   "bundled_runtime_errors": {},
   "bundled_runtimes": {
     "canary": {
-      "changed_since_previous_core": true,
-      "client_version": "1.0.2593",
-      "core_sha256": "0020a4ba8e082771bb207bed49b5e1a90c57fb1673b05b7fe807abf9dd6a933d",
+      "changed_since_previous_core": false,
+      "client_version": "1.0.2594",
+      "core_sha256": "89ff7016ab139f5635f3c025ab7b60ad48cbe855d58daee726db8163a72779ed",
       "embedded_electron_version": "44.13.2",
       "executable_sha256": "2ca6874a91009c53e0fc50ff08420dbfd78addb65291608d2d45d262656ed32a",
       "files": {
@@ -209,7 +209,7 @@
         "v8_context_snapshot.bin": "e014c952e997080006dba8440ea8cf102fd32457301f17e2ed3ef105624d2d70"
       },
       "payload_sha256": "c4e3ec5987aa98164027c76e4111b5472b644358d2a6709de0c2bb16cab643a3",
-      "previous_payload_sha256": "13b4452d2d3454b974382ffa4daa2396bef785c8a1957b3b2cd585df199eaa90"
+      "previous_payload_sha256": "c4e3ec5987aa98164027c76e4111b5472b644358d2a6709de0c2bb16cab643a3"
     },
     "ptb": {
       "changed_since_previous_core": false,
@@ -715,6 +715,15 @@
       "requested_at": "2026-11-20T21:19:10.578857+00:00",
       "run": "44818993358",
       "status": "failure"
+    },
+    "43f245ef07d37089bd17e6b1fcb4bce3775a1f8a7e8bc27ff2e2efe0723adfc3": {
+      "channel": "canary",
+      "client_digest": "48c47c0a5bd2ef3565fba54366fce7654bb9aec93d2291d084202da33f953934",
+      "key": "43f245ef07d37089bd17e6b1fcb4bce3775a1f8a7e8bc27ff2e2efe0723adfc3",
+      "reference_run": "47453921140",
+      "requested_at": "2026-12-17T22:55:15.478085+00:00",
+      "run": "50177552786",
+      "status": "queued"
     },
     "467b96ce451fea2eead33f6913ee6740e19de479abd7597330a05fac4668a843": {
       "channel": "canary",
@@ -1549,81 +1558,81 @@
       ],
       "sources": {
         "core": {
-          "sha256": "0020a4ba8e082771bb207bed49b5e1a90c57fb1673b05b7fe807abf9dd6a933d",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/full.distro"
+          "sha256": "89ff7016ab139f5635f3c025ab7b60ad48cbe855d58daee726db8163a72779ed",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/full.distro"
         },
         "discord_cloudsync": {
           "module_version": 1,
           "sha256": "998dfa4257e45400260283c9943535fc467fe8ceb521314bce66ba37d596137f",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_cloudsync/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_cloudsync/1/full.distro"
         },
         "discord_desktop_core": {
           "module_version": 1,
           "sha256": "f5350999954d3f969ccda10e3e5d8ce509c88109db65bc85017731e5d61b87f2",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_desktop_core/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_desktop_core/1/full.distro"
         },
         "discord_dispatch": {
           "module_version": 1,
           "sha256": "1c330a987e40022ed666da1dc0cc9ad6f20856399b85346a77d4c90a2876d87a",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_dispatch/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_dispatch/1/full.distro"
         },
         "discord_erlpack": {
           "module_version": 1,
           "sha256": "db83416fb162cbac56669aa3749dd68fd207096520fa68e6a630be0305a095c8",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_erlpack/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_erlpack/1/full.distro"
         },
         "discord_game_utils": {
           "module_version": 1,
           "sha256": "f91fb9564af2227caedc2ed323c01a521472760d239752bfeaf0f6065b69eb02",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_game_utils/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_game_utils/1/full.distro"
         },
         "discord_krisp": {
           "module_version": 1,
           "sha256": "c8bbdd6886d70b5c474a1c9456218fd53e4cd723d355a1a431a18c0acb30260d",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_krisp/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_krisp/1/full.distro"
         },
         "discord_modules": {
           "module_version": 1,
-          "sha256": "463516f8ef4ec1829fa6e9da272cda1e7a4e971c8cec58d5b5b7343b288407b9",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_modules/1/full.distro"
+          "sha256": "bce2f01023458321e83d163d3bd28148e80a1f23e5539aace2cae74018a97938",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_modules/1/full.distro"
         },
         "discord_ndi": {
           "module_version": 1,
           "sha256": "26f239238d8dd44b9bf7e9f5711abd49735c44bb33a7b008ff1e96e365a4c248",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_ndi/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_ndi/1/full.distro"
         },
         "discord_rpc": {
           "module_version": 1,
-          "sha256": "cedaec7f508d49f5e2aee5565390735cf0570ede98c5cc1656dd87bd4d1ac10d",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_rpc/1/full.distro"
+          "sha256": "ddd3116b8665273a093d1c4847308e98b3d22e07bdf5b194902082f6ddf37eee",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_rpc/1/full.distro"
         },
         "discord_spellcheck": {
           "module_version": 1,
-          "sha256": "764b2b5ecc3e7e9e2e018ac61e6428545ab4379b59a3429ab7a8225e308b78a2",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_spellcheck/1/full.distro"
+          "sha256": "9a2638a5afb2f8051cbcad624af9b0d44922ce97c6d80ef856940d81fe3b761d",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_spellcheck/1/full.distro"
         },
         "discord_sysimg": {
           "module_version": 1,
           "sha256": "caeea3a0463dec3acdf71b5e9bbf3cfcef218789212bbc890ab8d2590776863a",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_sysimg/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_sysimg/1/full.distro"
         },
         "discord_utils": {
           "module_version": 1,
-          "sha256": "0ffd9110268ba4ac72946666e1ae257f0d483c90c7dceb831a5db48289141df9",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_utils/1/full.distro"
+          "sha256": "2a3096368f8b3d8250ccd4db31eb5d8f9d0172d540630d90654bb1bfa5c46e56",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_utils/1/full.distro"
         },
         "discord_voice": {
-          "module_version": 1,
-          "sha256": "08ad61b4cac7f96cc755af79caf0d5feab9c5268da2b42f21e11d8b8b832c7e1",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_voice/1/full.distro"
+          "module_version": 2,
+          "sha256": "6232a90e37aa9bc44c32253f11e6167c3444083b8fdff81088ddb9918f965621",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_voice/2/full.distro"
         },
         "discord_zstd": {
           "module_version": 1,
           "sha256": "d6ff51409ba4117da915991977791c14e172438ae038333872f3bd21a4eb630c",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2593/discord_zstd/1/full.distro"
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2594/discord_zstd/1/full.distro"
         }
       },
-      "version": "1.0.2593"
+      "version": "1.0.2594"
     }
   },
   "compiler_requests": {
@@ -1787,6 +1796,18 @@
       "target": {
         "commit": "59623d599a13e4163bd9ea7576a6b6b8d7bc5ae2",
         "version": "46.0.0-beta.3"
+      },
+      "urgent_reasons": []
+    },
+    "8f73daf299195b3955ba1b3365d6706280da520ade31e116a482108ffdc49b49": {
+      "attempts": 1,
+      "previous_runs": [],
+      "requested_at": "2026-12-17T22:55:15.478085+00:00",
+      "run": "50177552786",
+      "status": "queued",
+      "target": {
+        "commit": "e7a559aded0a011fe7ea999337104ad29ebe1b31",
+        "version": "46.0.0-beta.6"
       },
       "urgent_reasons": []
     },
@@ -2143,6 +2164,17 @@
       "status": "available",
       "tag": "v46.0.0-beta.5",
       "version": "46.0.0-beta.5"
+    },
+    "prerelease:46.0.0-beta.6": {
+      "channel": "prerelease",
+      "commit": "e7a559aded0a011fe7ea999337104ad29ebe1b31",
+      "published_at": "2026-12-17T22:27:38Z",
+      "release_id": 487021242,
+      "repository": "electron/electron",
+      "runtime_key": "8f73daf299195b3955ba1b3365d6706280da520ade31e116a482108ffdc49b49",
+      "status": "available",
+      "tag": "v46.0.0-beta.6",
+      "version": "46.0.0-beta.6"
     },
     "stable:45.0.0": {
       "channel": "stable",
@@ -2726,6 +2758,15 @@
         "version": "46.0.0-beta.3"
       }
     },
+    "8f73daf299195b3955ba1b3365d6706280da520ade31e116a482108ffdc49b49": {
+      "attempts": [],
+      "channel": "prerelease",
+      "status": "pending",
+      "target": {
+        "commit": "e7a559aded0a011fe7ea999337104ad29ebe1b31",
+        "version": "46.0.0-beta.6"
+      }
+    },
     "9107036c04b5f351d9a7ddb9874d6093607a5a7d20b871d3af35447629c6a95e": {
       "attempts": [],
       "channel": "prerelease",
@@ -2987,7 +3028,9 @@
     "bdde2b0748920dba9424a864451c2d49efc7e80475ff3ab221832c350c8ad332": {
       "attempts": [],
       "channel": "prerelease",
-      "status": "pending",
+      "reason": "newer-prerelease",
+      "status": "superseded",
+      "superseded_by": "8f73daf299195b3955ba1b3365d6706280da520ade31e116a482108ffdc49b49",
       "target": {
         "commit": "bab941f47f6a95134f2c721f6e4e496c79c6b19b",
         "version": "46.0.0-beta.5"
@@ -5764,5 +5807,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-17T19:52:40Z"
+  "security_checked_at": "2026-12-17T22:53:49Z"
 }
