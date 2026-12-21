@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-21T19:01:22+00:00",
+      "provider_settled_at": "2026-12-21T23:14:57+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-21T19:01:22+00:00",
+    "at": "2026-12-21T23:14:57+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1092,7 +1092,7 @@
       "reference_run": "47453921140",
       "requested_at": "2026-12-21T19:01:27.484958+00:00",
       "run": "50875342280",
-      "status": "queued"
+      "status": "failure"
     },
     "8b4ad023fdf823d3778a0ea195835d828b912a02a63620870646e7e0188e26fb": {
       "channel": "canary",
@@ -1859,6 +1859,18 @@
       },
       "urgent_reasons": []
     },
+    "994e43054b8cff62278dbc62086f9daa9c4403cb5d423e64724999af2c810c80": {
+      "attempts": 1,
+      "previous_runs": [],
+      "requested_at": "2026-12-21T23:15:01.146744+00:00",
+      "run": "50922722480",
+      "status": "queued",
+      "target": {
+        "commit": "529c88e1dfaaa93c707f4041df51256a56503b88",
+        "version": "46.0.0-beta.7"
+      },
+      "urgent_reasons": []
+    },
     "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c": {
       "attempts": 3,
       "previous_runs": [
@@ -2223,6 +2235,17 @@
       "status": "available",
       "tag": "v46.0.0-beta.6",
       "version": "46.0.0-beta.6"
+    },
+    "prerelease:46.0.0-beta.7": {
+      "channel": "prerelease",
+      "commit": "529c88e1dfaaa93c707f4041df51256a56503b88",
+      "published_at": "2026-12-21T22:36:06Z",
+      "release_id": 491852822,
+      "repository": "electron/electron",
+      "runtime_key": "994e43054b8cff62278dbc62086f9daa9c4403cb5d423e64724999af2c810c80",
+      "status": "available",
+      "tag": "v46.0.0-beta.7",
+      "version": "46.0.0-beta.7"
     },
     "stable:45.0.0": {
       "channel": "stable",
@@ -2809,7 +2832,9 @@
     "8f73daf299195b3955ba1b3365d6706280da520ade31e116a482108ffdc49b49": {
       "attempts": [],
       "channel": "prerelease",
-      "status": "pending",
+      "reason": "newer-prerelease",
+      "status": "superseded",
+      "superseded_by": "994e43054b8cff62278dbc62086f9daa9c4403cb5d423e64724999af2c810c80",
       "target": {
         "commit": "e7a559aded0a011fe7ea999337104ad29ebe1b31",
         "version": "46.0.0-beta.6"
@@ -2857,6 +2882,15 @@
       "target": {
         "commit": "39f1f5204ffef8ad473cf8db68cb9769e417624a",
         "version": "46.0.0-alpha.7"
+      }
+    },
+    "994e43054b8cff62278dbc62086f9daa9c4403cb5d423e64724999af2c810c80": {
+      "attempts": [],
+      "channel": "prerelease",
+      "status": "pending",
+      "target": {
+        "commit": "529c88e1dfaaa93c707f4041df51256a56503b88",
+        "version": "46.0.0-beta.7"
       }
     },
     "9c8322866876d95ca9fd5586bfdf216e16dff968f8edd5a62f65fcf33857576f": {
@@ -5855,5 +5889,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-21T19:00:01Z"
+  "security_checked_at": "2026-12-21T23:13:46Z"
 }
