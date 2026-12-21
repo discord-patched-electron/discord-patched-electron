@@ -1,7 +1,8 @@
 FROM discord-electron-audio-fixture
 USER root
 RUN pacman -Syu --noconfirm --needed git clang lld libxkbcommon libdisplay-info libinput libpipewire pango cairo seatd \
-    && pacman -Scc --noconfirm
+    && pacman -Scc --noconfirm \
+    && rustup default stable
 USER builder
 RUN cd /tmp/dpe-toolchain && rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
 WORKDIR /build
