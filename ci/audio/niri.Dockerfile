@@ -1,6 +1,6 @@
 FROM discord-electron-audio-fixture
 USER root
-RUN pacman -Syu --noconfirm --needed rust git clang lld libxkbcommon libdisplay-info libinput libpipewire pango cairo seatd \
+RUN pacman -Syu --noconfirm --needed git clang lld libxkbcommon libdisplay-info libinput libpipewire pango cairo seatd \
     && pacman -Scc --noconfirm
 USER builder
 WORKDIR /build
