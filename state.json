@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-22T03:57:31+00:00",
+      "provider_settled_at": "2026-12-22T09:12:16+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-22T03:57:31+00:00",
+    "at": "2026-12-22T09:12:16+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1337,6 +1337,15 @@
       "run": "40397131272",
       "status": "success"
     },
+    "cc6116e999f5c8f8de559ecec032ede367f93c7571b5f7cb870ece95219e9eb4": {
+      "channel": "canary",
+      "client_digest": "1ac60a0339557fbad29a5ea6edbe1aace56599c9e0a72203ad78d71c77a918f9",
+      "key": "cc6116e999f5c8f8de559ecec032ede367f93c7571b5f7cb870ece95219e9eb4",
+      "reference_run": "47453921140",
+      "requested_at": "2026-12-22T09:12:20.435112+00:00",
+      "run": "51018881111",
+      "status": "queued"
+    },
     "cd1014e50a06d435bceb42865eb3e404d22275eb6156d8da816c9659ac79e01d": {
       "channel": "canary",
       "client_digest": "77a7ff4072029554d2a406ccbfef62aba866fa42f9b857eef73e61c70de60e1a",
@@ -1671,9 +1680,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2597/discord_sysimg/1/full.distro"
         },
         "discord_utils": {
-          "module_version": 1,
-          "sha256": "0f2e9b42245e2dccd1bdcc9775042386a7073406ff50ed168693696e3175afa9",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2597/discord_utils/1/full.distro"
+          "module_version": 2,
+          "sha256": "69a84b5cb85e8c8ad7f156e2338922aeed4186c819c20b83ed1a3ded29d1ac59",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2597/discord_utils/2/full.distro"
         },
         "discord_voice": {
           "module_version": 1,
@@ -1876,7 +1885,7 @@
       ],
       "requested_at": "2026-12-22T03:57:36.250336+00:00",
       "run": "50967491509",
-      "status": "queued",
+      "status": "failure",
       "target": {
         "commit": "529c88e1dfaaa93c707f4041df51256a56503b88",
         "version": "46.0.0-beta.7"
@@ -5901,5 +5910,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-22T03:56:19Z"
+  "security_checked_at": "2026-12-22T09:10:55Z"
 }
