@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-24T20:45:12+00:00",
+      "provider_settled_at": "2026-12-24T23:37:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-24T20:45:12+00:00",
+    "at": "2026-12-24T23:37:01+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -986,6 +986,15 @@
       "run": "40620674325",
       "status": "success"
     },
+    "7b8ee451c26719c778c021110fc887428d39e4a55da1295bf56c03b67466d311": {
+      "channel": "canary",
+      "client_digest": "57990506c321d7119c6e6d300113b17d58e9ed818832cd9ef3b32207ef5508f8",
+      "key": "7b8ee451c26719c778c021110fc887428d39e4a55da1295bf56c03b67466d311",
+      "reference_run": "47453921140",
+      "requested_at": "2026-12-24T23:37:05.655561+00:00",
+      "run": "51687344259",
+      "status": "queued"
+    },
     "7cb0c42d5fa0cb0929065b5b94c95f6a7317defe7e7fd216960b3942c69e2485": {
       "channel": "canary",
       "client_digest": "19701814070c73cfde9ea47bd7d455af832ad602249e523811d787d0c58a56b7",
@@ -1666,9 +1675,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_cloudsync/1/full.distro"
         },
         "discord_desktop_core": {
-          "module_version": 1,
-          "sha256": "f5350999954d3f969ccda10e3e5d8ce509c88109db65bc85017731e5d61b87f2",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/1/full.distro"
+          "module_version": 2,
+          "sha256": "8dbd72867a9bcca0944438e17936f0d2ebb6c8499bd82d0d4800446540d464b6",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/2/full.distro"
         },
         "discord_dispatch": {
           "module_version": 1,
@@ -1910,6 +1919,18 @@
       "target": {
         "commit": "e7a559aded0a011fe7ea999337104ad29ebe1b31",
         "version": "46.0.0-beta.6"
+      },
+      "urgent_reasons": []
+    },
+    "938111382c06bfcffbd15adcbeae00a9197eafe6e27f89508f1e99b86cdf8235": {
+      "attempts": 1,
+      "previous_runs": [],
+      "requested_at": "2026-12-24T23:37:05.655561+00:00",
+      "run": "51687344259",
+      "status": "queued",
+      "target": {
+        "commit": "124b4cc442a241c2697ad72807513546a6cd80a9",
+        "version": "46.0.0-beta.8"
       },
       "urgent_reasons": []
     },
@@ -2303,6 +2324,17 @@
       "status": "available",
       "tag": "v46.0.0-beta.7",
       "version": "46.0.0-beta.7"
+    },
+    "prerelease:46.0.0-beta.8": {
+      "channel": "prerelease",
+      "commit": "124b4cc442a241c2697ad72807513546a6cd80a9",
+      "published_at": "2026-12-24T22:17:25Z",
+      "release_id": 496604693,
+      "repository": "electron/electron",
+      "runtime_key": "938111382c06bfcffbd15adcbeae00a9197eafe6e27f89508f1e99b86cdf8235",
+      "status": "available",
+      "tag": "v46.0.0-beta.8",
+      "version": "46.0.0-beta.8"
     },
     "stable:45.0.0": {
       "channel": "stable",
@@ -2919,6 +2951,15 @@
         "version": "46.0.0-alpha.7"
       }
     },
+    "938111382c06bfcffbd15adcbeae00a9197eafe6e27f89508f1e99b86cdf8235": {
+      "attempts": [],
+      "channel": "prerelease",
+      "status": "pending",
+      "target": {
+        "commit": "124b4cc442a241c2697ad72807513546a6cd80a9",
+        "version": "46.0.0-beta.8"
+      }
+    },
     "97c008ed664ff52ab87c000b2476272cc27e3d389dae40ca9eec133c2424e681": {
       "attempts": [],
       "channel": "prerelease",
@@ -2944,7 +2985,9 @@
     "994e43054b8cff62278dbc62086f9daa9c4403cb5d423e64724999af2c810c80": {
       "attempts": [],
       "channel": "prerelease",
-      "status": "pending",
+      "reason": "newer-prerelease",
+      "status": "superseded",
+      "superseded_by": "938111382c06bfcffbd15adcbeae00a9197eafe6e27f89508f1e99b86cdf8235",
       "target": {
         "commit": "529c88e1dfaaa93c707f4041df51256a56503b88",
         "version": "46.0.0-beta.7"
@@ -5946,5 +5989,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-24T20:44:02Z"
+  "security_checked_at": "2026-12-24T23:35:47Z"
 }
