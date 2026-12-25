@@ -69,7 +69,7 @@
       "at": "2026-11-25T17:27:20.703808+00:00",
       "conclusion": "success",
       "minutes": 960,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "1378fb4639f7ec41f2e3793c9e8e7f2d7f9c4969b01f1e5b07e48b9caf46f6e2",
       "status": "completed"
     },
@@ -77,7 +77,7 @@
       "at": "2026-11-29T17:55:54.720023+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -85,7 +85,7 @@
       "at": "2026-11-29T23:29:31.552168+00:00",
       "conclusion": "failure",
       "minutes": 416,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "452c40543c9f05c9f79527b22073bbd7b9aa41c87b28a35eb6581fb6f6f6efe8",
       "status": "completed"
     },
@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-25T00:51:48+00:00",
+      "provider_settled_at": "2026-12-25T06:29:20+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-25T00:51:48+00:00",
+    "at": "2026-12-25T06:29:20+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1463,6 +1463,15 @@
       "run": "46562424844",
       "status": "failure"
     },
+    "de293742f5049c79b880b7193e57d50c44a3f5271380b2e85041c605b87defb3": {
+      "channel": "canary",
+      "client_digest": "bf61ea9c703b24f85994a33980c33f9dbdcddd8e6c3538c6d197230faf4380a8",
+      "key": "de293742f5049c79b880b7193e57d50c44a3f5271380b2e85041c605b87defb3",
+      "reference_run": "47453921140",
+      "requested_at": "2026-12-25T06:29:25.429664+00:00",
+      "run": "51739643558",
+      "status": "queued"
+    },
     "e0d9158182ae53ff59f796e7ee957b29acfcdbae4a73ca5d7df1de009ed75682": {
       "channel": "canary",
       "client_digest": "6b629262900375b142d1239156b5546323226290f8a9c214aad2cbd2faeb381a",
@@ -1725,9 +1734,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_sysimg/1/full.distro"
         },
         "discord_utils": {
-          "module_version": 5,
-          "sha256": "08333d5299cb13273505b8a921ad41f9c4ba546edbc589906af4f771cb51b808",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/5/full.distro"
+          "module_version": 6,
+          "sha256": "6070f3638130c4de5094a9d4e8747e00e84e51434d906cb8b999a42ef5e6ab79",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/6/full.distro"
         },
         "discord_voice": {
           "module_version": 1,
@@ -1923,12 +1932,13 @@
       "urgent_reasons": []
     },
     "938111382c06bfcffbd15adcbeae00a9197eafe6e27f89508f1e99b86cdf8235": {
-      "attempts": 2,
+      "attempts": 3,
       "previous_runs": [
-        "51687344259"
+        "51687344259",
+        "51696967094"
       ],
-      "requested_at": "2026-12-25T00:51:53.289028+00:00",
-      "run": "51696967094",
+      "requested_at": "2026-12-25T06:29:25.429664+00:00",
+      "run": "51739643558",
       "status": "queued",
       "target": {
         "commit": "124b4cc442a241c2697ad72807513546a6cd80a9",
@@ -5991,5 +6001,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-25T00:50:38Z"
+  "security_checked_at": "2026-12-25T06:28:10Z"
 }
