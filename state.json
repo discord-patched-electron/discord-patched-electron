@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-30T02:00:00+00:00",
+      "provider_settled_at": "2026-12-30T03:07:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-30T02:00:00+00:00",
+      "provider_settled_at": "2026-12-30T03:07:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2026-12-30T02:00:00+00:00",
+      "provider_settled_at": "2026-12-30T03:07:01+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2026-12-30T02:00:00+00:00",
+    "at": "2026-12-30T03:07:01+00:00",
     "limit_minutes": 3000,
     "period_start": "2026-12-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -6016,5 +6016,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2026-12-30T01:58:45Z"
+  "security_checked_at": "2026-12-30T03:05:50Z"
 }
