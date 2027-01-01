@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T02:54:14+00:00",
+      "provider_settled_at": "2027-01-01T06:57:22+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T02:54:14+00:00",
+      "provider_settled_at": "2027-01-01T06:57:22+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T02:54:14+00:00",
+      "provider_settled_at": "2027-01-01T06:57:22+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2027-01-01T02:54:14+00:00",
+    "at": "2027-01-01T06:57:22+00:00",
     "limit_minutes": 3000,
     "period_start": "2027-01-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1125,7 +1125,7 @@
       "reference_run": "47453921140",
       "requested_at": "2027-01-01T02:54:17.619713+00:00",
       "run": "53078572692",
-      "status": "queued"
+      "status": "failure"
     },
     "8926f83c2d9548ecd4b366f19241b11233e859bce6fb9f4506a66c5e1a7cb477": {
       "channel": "canary",
@@ -1995,12 +1995,13 @@
       "urgent_reasons": []
     },
     "a696504525873fc09dfaa84a7d736544de681c208ddbab1b687d4835bbf8a90c": {
-      "attempts": 2,
+      "attempts": 3,
       "previous_runs": [
-        "53060469553"
+        "53060469553",
+        "53078572692"
       ],
-      "requested_at": "2027-01-01T02:54:17.619713+00:00",
-      "run": "53078572692",
+      "requested_at": "2027-01-01T06:57:26.706781+00:00",
+      "run": "53103572291",
       "status": "queued",
       "target": {
         "commit": "a3cd72d1eee2e8d5b3d3ac0204489a64bad71628",
@@ -6070,5 +6071,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2027-01-01T02:53:06Z"
+  "security_checked_at": "2027-01-01T06:56:07Z"
 }
