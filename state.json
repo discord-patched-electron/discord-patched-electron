@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T06:57:22+00:00",
+      "provider_settled_at": "2027-01-01T11:28:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T06:57:22+00:00",
+      "provider_settled_at": "2027-01-01T11:28:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T06:57:22+00:00",
+      "provider_settled_at": "2027-01-01T11:28:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2027-01-01T06:57:22+00:00",
+    "at": "2027-01-01T11:28:14+00:00",
     "limit_minutes": 3000,
     "period_start": "2027-01-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1190,6 +1190,15 @@
       "run": "40667442277",
       "status": "success"
     },
+    "98290a3add047f5fd9e13250b841a823dc0188b19b92ecb0663e34eedaad7cf6": {
+      "channel": "canary",
+      "client_digest": "f85904806f00ec8a410a55c1c2d2984a023ce2c8e24d00799c778cacfac391e0",
+      "key": "98290a3add047f5fd9e13250b841a823dc0188b19b92ecb0663e34eedaad7cf6",
+      "reference_run": "47453921140",
+      "requested_at": "2027-01-01T11:28:17.504257+00:00",
+      "run": "53131875795",
+      "status": "queued"
+    },
     "98f2976b48548377b419bf0496ff118e8d4f685e458312c60f78a8d5523abbb2": {
       "channel": "canary",
       "client_digest": "2129596036505fe9a208c36eddbe750011ce1da68ff26154e9d3a134659eba5d",
@@ -1767,9 +1776,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_sysimg/1/full.distro"
         },
         "discord_utils": {
-          "module_version": 7,
-          "sha256": "021ba6ac7595b33abab76352bf006491e1bfe6130557bce932794714b6bacda8",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/7/full.distro"
+          "module_version": 8,
+          "sha256": "506852dc401412f4d65480f97e1226a67ae3749cc4e3e94d8d1a09e2383d401b",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/8/full.distro"
         },
         "discord_voice": {
           "module_version": 2,
@@ -2002,7 +2011,7 @@
       ],
       "requested_at": "2027-01-01T06:57:26.706781+00:00",
       "run": "53103572291",
-      "status": "queued",
+      "status": "failure",
       "target": {
         "commit": "a3cd72d1eee2e8d5b3d3ac0204489a64bad71628",
         "version": "46.0.0-beta.9"
@@ -6071,5 +6080,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2027-01-01T06:56:07Z"
+  "security_checked_at": "2027-01-01T11:26:59Z"
 }
