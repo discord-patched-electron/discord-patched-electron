@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T11:28:14+00:00",
+      "provider_settled_at": "2027-01-01T15:34:36+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T11:28:14+00:00",
+      "provider_settled_at": "2027-01-01T15:34:36+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T11:28:14+00:00",
+      "provider_settled_at": "2027-01-01T15:34:36+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2027-01-01T11:28:14+00:00",
+    "at": "2027-01-01T15:34:36+00:00",
     "limit_minutes": 3000,
     "period_start": "2027-01-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1197,7 +1197,7 @@
       "reference_run": "47453921140",
       "requested_at": "2027-01-01T11:28:17.504257+00:00",
       "run": "53131875795",
-      "status": "queued"
+      "status": "failure"
     },
     "98f2976b48548377b419bf0496ff118e8d4f685e458312c60f78a8d5523abbb2": {
       "channel": "canary",
@@ -6080,5 +6080,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2027-01-01T11:26:59Z"
+  "security_checked_at": "2027-01-01T15:33:17Z"
 }
