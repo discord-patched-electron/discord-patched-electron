@@ -93,7 +93,7 @@
       "at": "2026-12-04T03:39:11.053162+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T00:14:13+00:00",
+      "provider_settled_at": "2027-01-01T02:54:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -101,7 +101,7 @@
       "at": "2026-12-04T10:23:56.510380+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T00:14:13+00:00",
+      "provider_settled_at": "2027-01-01T02:54:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     },
@@ -109,13 +109,13 @@
       "at": "2026-12-04T13:51:19.005238+00:00",
       "conclusion": "failure",
       "minutes": 960,
-      "provider_settled_at": "2027-01-01T00:14:13+00:00",
+      "provider_settled_at": "2027-01-01T02:54:14+00:00",
       "runtime_key": "a97c35878f2063522f9e5fd73048e24de1a3ee480b8d815a838bc02d670d8e6c",
       "status": "completed"
     }
   },
   "blacksmith_usage": {
-    "at": "2027-01-01T00:14:13+00:00",
+    "at": "2027-01-01T02:54:14+00:00",
     "limit_minutes": 3000,
     "period_start": "2027-01-01T00:00:00+00:00",
     "runner_rate": 8,
@@ -1118,6 +1118,15 @@
       "run": "45001565569",
       "status": "failure"
     },
+    "88a29cf50884ca2ab829389135b60c8beaca9bf79f69894916e92fe10e2c932d": {
+      "channel": "canary",
+      "client_digest": "fa2a4c0c747d1b346e9f0a062cf41c09cda60c5bfd3f4425724ef9e253ea7aab",
+      "key": "88a29cf50884ca2ab829389135b60c8beaca9bf79f69894916e92fe10e2c932d",
+      "reference_run": "47453921140",
+      "requested_at": "2027-01-01T02:54:17.619713+00:00",
+      "run": "53078572692",
+      "status": "queued"
+    },
     "8926f83c2d9548ecd4b366f19241b11233e859bce6fb9f4506a66c5e1a7cb477": {
       "channel": "canary",
       "client_digest": "0ab3a5d17fcec9d4cb0005b8f463230ddfed5025f9f0bf753af23c03c831a31e",
@@ -1708,9 +1717,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_cloudsync/1/full.distro"
         },
         "discord_desktop_core": {
-          "module_version": 4,
-          "sha256": "c819a541b5a230a87b16dd5849a9fd5c78024a616dc3f5ee21419086b800f7b7",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/4/full.distro"
+          "module_version": 5,
+          "sha256": "654ddedde46ff255fe5d93c9c96379aa5cf318910466ef29b516184a390bb1b4",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_desktop_core/5/full.distro"
         },
         "discord_dispatch": {
           "module_version": 1,
@@ -1763,9 +1772,9 @@
           "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/7/full.distro"
         },
         "discord_voice": {
-          "module_version": 1,
-          "sha256": "0fae9ae0e36a5ff750f5b24ff64b2161bb9b2f81a85899babf59a22a3f5008c1",
-          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_voice/1/full.distro"
+          "module_version": 2,
+          "sha256": "da6169933fa89d3236a0e8d9b9c0acfa76a5981fd1f1e42b8e7bef70acb5d421",
+          "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_voice/2/full.distro"
         },
         "discord_zstd": {
           "module_version": 1,
@@ -1986,10 +1995,12 @@
       "urgent_reasons": []
     },
     "a696504525873fc09dfaa84a7d736544de681c208ddbab1b687d4835bbf8a90c": {
-      "attempts": 1,
-      "previous_runs": [],
-      "requested_at": "2027-01-01T00:14:19.036800+00:00",
-      "run": "53060469553",
+      "attempts": 2,
+      "previous_runs": [
+        "53060469553"
+      ],
+      "requested_at": "2027-01-01T02:54:17.619713+00:00",
+      "run": "53078572692",
       "status": "queued",
       "target": {
         "commit": "a3cd72d1eee2e8d5b3d3ac0204489a64bad71628",
@@ -6059,5 +6070,5 @@
       "withdrawn_at": null
     }
   ],
-  "security_checked_at": "2027-01-01T00:13:02Z"
+  "security_checked_at": "2027-01-01T02:53:06Z"
 }
